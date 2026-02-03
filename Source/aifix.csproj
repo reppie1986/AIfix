@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>aifix</AssemblyName>
+    <RootNamespace>aifix</RootNamespace>
+    <OutputType>Library</OutputType>
+
+    <!-- SET THESE FOR YOUR PC -->
+    <RimWorldDir>C:\Steamapps\steamapps\common\RimWorld</RimWorldDir>
+    <WorkshopDir>C:\Steamapps\steamapps\workshop\content\294100</WorkshopDir>
+
+    <!-- Harmony Workshop Mod -->
+    <HarmonyWorkshopId>2009463077</HarmonyWorkshopId>
+    <HarmonyDir>$(WorkshopDir)\$(HarmonyWorkshopId)\1.5\Assemblies</HarmonyDir>
+	
+	<!-- misc robots Workshop Mod -->
+    <MiscWorkshopId>724602224</MiscWorkshopId>
+    <MiscDir>$(WorkshopDir)\$(MiscWorkshopId)\1.5\Assemblies</MiscDir>
+
+    <!-- Your mod folder -->
+    <ModName>aifix</ModName>
+    <ModOutDir>$(RimWorldDir)\Mods\$(ModName)\Assemblies\</ModOutDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(RimWorldDir)\RimWorldWin64_Data\Managed\Assembly-CSharp.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="HarmonyLib">
+      <HintPath>$(HarmonyDir)\0Harmony.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="MiscRobots">
+      <HintPath>$(MiscDir)\AIRobot.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="MultiFloors">
+      <HintPath>..\..\..\..\..\..\Steamapps\steamapps\workshop\content\294100\3384660931\1.5\Assemblies\MultiFloors.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(RimWorldDir)\RimWorldWin64_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="CopyModDll" AfterTargets="Build">
+    <ItemGroup>
+      <ModOutputFiles Include="$(OutputPath)$(AssemblyName).dll" />
+      <ModOutputFiles Include="$(OutputPath)$(AssemblyName).pdb" />
+      <ModOutputFiles Include="About\About.xml" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ModOutputFiles)" DestinationFiles="&#xA;        $(ModOutDir)$(AssemblyName).dll;&#xA;        $(ModOutDir)$(AssemblyName).pdb;&#xA;        $(ModOutDir)..\About\About.xml" OverwriteReadOnlyFiles="true" />
+  </Target>
+</Project>

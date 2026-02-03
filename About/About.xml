@@ -1,0 +1,11 @@
+<ModMetaData>
+  <name>AIFIX</name>
+  <author>You</author>
+  <packageId>you.AIFIX</packageId>
+  <supportedVersions>
+    <li>1.5</li>
+  </supportedVersions>
+  <description>
+    AIFIX
+  </description>
+</ModMetaData>
